@@ -167,14 +167,14 @@ void EXTI9_5_IRQHandler(void)
 //总输出及限幅
 			Total_out	= Out + speed_out ;//+ turn_out;
 			Total_out2	= Out2 + speed_out2 ;//+ turn_out;		
-//			if (Total_out > 7200) {Total_out = 7200;}
-//			if (Total_out < -7200) {Total_out = -7200;}
-//			if (Total_out2 > 7200) {Total_out2 = 7200;}
-//			if (Total_out2 < -7200) {Total_out2 = -7200;}	
+			if (Total_out > 7200) {Total_out = 7200;}
+			if (Total_out < -7200) {Total_out = -7200;}
+			if (Total_out2 > 7200) {Total_out2 = 7200;}
+			if (Total_out2 < -7200) {Total_out2 = -7200;}	
 			if (Total_out > 3000) {Total_out = 3000;}
-			if (Total_out < -3000) {Total_out = -3000;}
-			if (Total_out2 > 3000) {Total_out2 = 3000;}
-			if (Total_out2 < -3000) {Total_out2 = -3000;}			
+//			if (Total_out < -3000) {Total_out = -3000;}
+//			if (Total_out2 > 3000) {Total_out2 = 3000;}
+//			if (Total_out2 < -3000) {Total_out2 = -3000;}			
 //未触发保护装置时，总输出值作为电机PWM
 			if(Motor_OFF==1)				
 			{Motor_SetPWM(1,0);Motor_SetPWM(2,0);}
